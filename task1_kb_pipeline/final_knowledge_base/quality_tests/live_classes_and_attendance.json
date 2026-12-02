@@ -1,0 +1,21 @@
+{
+    "baseline_approved":  true,
+    "tests":  [
+                  {
+                      "question":  "Where can I find the live class schedule?",
+                      "expected_answer":  "Check the relevant course page or schedule in the LearnSphere account for the date, time, and joining instructions."
+                  },
+                  {
+                      "question":  "How do I join a live class?",
+                      "expected_answer":  "Sign in, open My Learning, select the course, locate the live session, review its joining instructions, and use the joining option provided."
+                  },
+                  {
+                      "question":  "What should I do if a live class link does not work?",
+                      "expected_answer":  "Check the internet connection and correct session link, refresh the page, try again, and contact support if the problem continues."
+                  },
+                  {
+                      "question":  "Are all live classes recorded?",
+                      "expected_answer":  "Recording availability depends on the course configuration, so not every live session is guaranteed to be recorded."
+                  }
+              ]
+}

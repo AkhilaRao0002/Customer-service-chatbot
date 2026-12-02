@@ -1,0 +1,25 @@
+{
+    "baseline_approved":  true,
+    "tests":  [
+                  {
+                      "question":  "How do I check payment status?",
+                      "expected_answer":  "Sign in, open My Learning, navigate to the billing or payment section if available, and review the displayed transaction status."
+                  },
+                  {
+                      "question":  "What should I do if payment succeeds but the course is unavailable?",
+                      "expected_answer":  "Confirm the account used for enrollment, check My Learning, keep the payment reference available, and contact support if the course remains unavailable."
+                  },
+                  {
+                      "question":  "How do I request a refund?",
+                      "expected_answer":  "Review the applicable refund policy, check eligibility and deadlines, submit a request through the official Help or Support section, and provide the requested details."
+                  },
+                  {
+                      "question":  "How long do refunds take?",
+                      "expected_answer":  "Refund processing times and eligibility vary according to the applicable policy and payment provider; no fixed timeline is guaranteed."
+                  },
+                  {
+                      "question":  "What payment information must never be shared in support requests?",
+                      "expected_answer":  "Never share your account password, one-time password (OTP), or full payment-card details."
+                  }
+              ]
+}

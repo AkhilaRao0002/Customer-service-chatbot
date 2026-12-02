@@ -1,0 +1,21 @@
+{
+    "baseline_approved":  true,
+    "tests":  [
+                  {
+                      "question":  "How do I check my course progress?",
+                      "expected_answer":  "Sign in, open My Learning, select the course, and review the progress information displayed."
+                  },
+                  {
+                      "question":  "What should I do if progress is not updating?",
+                      "expected_answer":  "Confirm the lesson or assessment is complete, check whether it must be marked complete, refresh the page, sign in again if necessary, and contact support if the issue continues."
+                  },
+                  {
+                      "question":  "What determines certificate eligibility?",
+                      "expected_answer":  "Certificate eligibility depends on the requirements specified for the course, including whether a certificate is offered and its completion criteria."
+                  },
+                  {
+                      "question":  "What should I do if my certificate is unavailable?",
+                      "expected_answer":  "Verify required lessons and assessments are complete, check course certificate instructions, and contact support with the registered email and course name."
+                  }
+              ]
+}

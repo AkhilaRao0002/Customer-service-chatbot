@@ -1,0 +1,7 @@
+Delivery Receipt
+
+Order ID: ORD-12345
+Product: Wireless Headphones
+Delivery status: Delivered
+Condition reported: Package received with damaged outer box
+Customer complaint: The headphones may be damaged.

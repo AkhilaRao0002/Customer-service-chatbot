@@ -1,0 +1,212 @@
+[
+    {
+        "filename": "faq.txt",
+        "sha256": "83b13a6c570b54120a594f9c51f244de1abb8bbd39aef9b964ac23e15b65661d",
+        "status": "modified",
+        "location": "data/incoming/faq.txt",
+        "uploaded_at": "2026-10-14T14:52:04.773707"
+    },
+    {
+        "filename": "faq.txt",
+        "sha256": "621424782bd66fb266f1d7ac1cff9586db5eb7f64e85412f97d51e6003c02770",
+        "status": "modified",
+        "location": "data\\incoming\\faq.txt",
+        "uploaded_at": "2026-10-14T21:22:35.533295"
+    },
+    {
+        "filename": "faq.txt",
+        "sha256": "8c2befe6378f5787108c7f68ee6ffab19e4bf6d697f49ce84937f0ab5a6a2f20",
+        "status": "modified",
+        "location": "C:\\Users\\Akhil\\AppData\\Local\\Temp\\pytest-of-Akhil\\pytest-38\\test_rollback_restores_previou0\\incoming\\faq.txt",
+        "uploaded_at": "2026-10-15T19:39:42.559387"
+    },
+    {
+        "filename": "integration_test.txt",
+        "sha256": "2bcd1484f9d7fa822fa54de4af637f96b7139b720f21a9b20807085460e17093",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-16T15:01:59.803692"
+    },
+    {
+        "filename": "test_upload.txt",
+        "sha256": "4c084b2541fc00640e651ac9b33a2d825a00f49a56ca72c1535df3223615dcc4",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-17T20:50:49.561528"
+    },
+    {
+        "filename": "faq_test.txt",
+        "sha256": "d2bc4375696a7e1ae1c196d569b67d27d02a7563e056bb91d41ae2786bcf7ebb",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-17T20:54:24.676614"
+    },
+    {
+        "filename": "faq_bad_test.txt",
+        "sha256": "0edc8eb0b6d5ff83edc5e3e98eca911cf64c4014eb244ff9d5ac1ca29509466b",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-18T00:02:29.616850"
+    },
+    {
+        "filename": "integration_test_complete.txt",
+        "sha256": "3911a10e3ddb77626f0d856443272acf560d0af7726afba8112e4f4cc2620b46",
+        "status": "new",
+        "location": "data\\incoming\\integration_test_complete.txt",
+        "uploaded_at": "2026-10-18T03:27:25.557855"
+    },
+    {
+        "filename": "study_group_guidelines.md",
+        "sha256": "501c7ffaaf6e63720d3c06fb5b89db053003d1d608e974c50cf4a2e9c1b93f7f",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-19T23:47:06.929037"
+    },
+    {
+        "filename": "study_group_guidelines.md",
+        "sha256": "501c7ffaaf6e63720d3c06fb5b89db053003d1d608e974c50cf4a2e9c1b93f7f",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-19T23:55:13.128510"
+    },
+    {
+        "filename": "study_group_guidelines.md",
+        "sha256": "501c7ffaaf6e63720d3c06fb5b89db053003d1d608e974c50cf4a2e9c1b93f7f",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-19T23:57:09.817379"
+    },
+    {
+        "filename": "study_group_guidelines.md",
+        "sha256": "501c7ffaaf6e63720d3c06fb5b89db053003d1d608e974c50cf4a2e9c1b93f7f",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-20T00:06:34.210752"
+    },
+    {
+        "filename": "live_classes_and_attendance.md",
+        "sha256": "0adfad980f6e11b8a5ab9e3a8f586e479897bcc6677b9d589d4fcd4963c863b8",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-20T01:05:37.081545"
+    },
+    {
+        "filename": "payments_and_refunds.md",
+        "sha256": "73d1992c65fe462d3594edd747a836a3b4f29ad5ba8b6c9e4ee8e29350794f4c",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-20T01:06:13.192900"
+    },
+    {
+        "filename": "technical_support.md",
+        "sha256": "e95726a4633c6ea14405db617beee8214fd34679ba76fbb55140f1e93093509d",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-20T01:06:39.878686"
+    },
+    {
+        "filename": "course_enrollment - Copy.md",
+        "sha256": "d69989553794cbace3f87057942761493d5cfde433f83a1c4d936002d997a5d2",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-20T01:07:33.323114"
+    },
+    {
+        "filename": "faq.txt",
+        "sha256": "8c2befe6378f5787108c7f68ee6ffab19e4bf6d697f49ce84937f0ab5a6a2f20",
+        "status": "modified",
+        "location": "C:\\Users\\Akhil\\AppData\\Local\\Temp\\pytest-of-Akhil\\pytest-1\\test_rollback_restores_previou0\\incoming\\faq.txt",
+        "uploaded_at": "2026-10-20T02:00:00.996823"
+    },
+    {
+        "filename": "edtech_faq.md",
+        "sha256": "24932ed8766928646dac1e7a6f2baaba3df3c1afb84b30a1131dd2f782df59dd",
+        "status": "new",
+        "location": "data\\incoming\\edtech_faq.md",
+        "uploaded_at": "2026-10-20T02:00:01.003829"
+    },
+    {
+        "filename": "learner_progress_and_certificates.md",
+        "sha256": "eb712333d94aab9850c3b8e92b83dc6ac95df7d7c23d3772223f6ce8f721a0b6",
+        "status": "new",
+        "location": "data\\incoming\\learner_progress_and_certificates.md",
+        "uploaded_at": "2026-10-20T02:00:01.011857"
+    },
+    {
+        "filename": "course_enrollment.md",
+        "sha256": "d69989553794cbace3f87057942761493d5cfde433f83a1c4d936002d997a5d2",
+        "status": "new",
+        "location": "data\\incoming\\course_enrollment.md",
+        "uploaded_at": "2026-10-20T02:00:01.020098"
+    },
+    {
+        "filename": "technical_support.md",
+        "sha256": "e95726a4633c6ea14405db617beee8214fd34679ba76fbb55140f1e93093509d",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-21T00:03:44.085012"
+    },
+    {
+        "filename": "technical_support.md",
+        "sha256": "e95726a4633c6ea14405db617beee8214fd34679ba76fbb55140f1e93093509d",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-21T00:04:37.687867"
+    },
+    {
+        "filename": "live_classes_and_attendance.md",
+        "sha256": "0adfad980f6e11b8a5ab9e3a8f586e479897bcc6677b9d589d4fcd4963c863b8",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-21T15:52:08.059150"
+    },
+    {
+        "filename": "payments_and_refunds.md",
+        "sha256": "73d1992c65fe462d3594edd747a836a3b4f29ad5ba8b6c9e4ee8e29350794f4c",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-21T15:52:34.771419"
+    },
+    {
+        "filename": "technical_support.md",
+        "sha256": "e95726a4633c6ea14405db617beee8214fd34679ba76fbb55140f1e93093509d",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-21T15:52:59.611247"
+    },
+    {
+        "filename": "study_group_guidelines.md",
+        "sha256": "a2c6e4dc39e1a80dfac11470c2c6f06114efef024a1f614f928adf7a087b2d5c",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-21T15:53:24.202817"
+    },
+    {
+        "filename": "payments_and_refunds.md",
+        "sha256": "73d1992c65fe462d3594edd747a836a3b4f29ad5ba8b6c9e4ee8e29350794f4c",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-21T18:57:25.247817"
+    },
+    {
+        "filename": "technical_support.md",
+        "sha256": "e95726a4633c6ea14405db617beee8214fd34679ba76fbb55140f1e93093509d",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-21T18:57:55.713625"
+    },
+    {
+        "filename": "payments_and_refunds.md",
+        "sha256": "73d1992c65fe462d3594edd747a836a3b4f29ad5ba8b6c9e4ee8e29350794f4c",
+        "status": "rejected",
+        "location": null,
+        "uploaded_at": "2026-10-21T18:58:34.741201"
+    },
+    {
+        "filename": "edtech_faq.md",
+        "sha256": "e6af5a44cd44f1814cc8e091248950e1c683b264deb458961f1f8e9dda216e1f",
+        "status": "rolled_back",
+        "location": null,
+        "uploaded_at": "2026-11-30T02:00:31.159168"
+    }
+]

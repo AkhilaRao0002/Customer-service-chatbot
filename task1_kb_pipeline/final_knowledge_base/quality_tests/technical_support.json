@@ -1,0 +1,25 @@
+{
+    "baseline_approved":  true,
+    "tests":  [
+                  {
+                      "question":  "What should I do if a course video does not play?",
+                      "expected_answer":  "Check the internet connection, refresh the page, try an updated supported browser, and contact support if the problem continues."
+                  },
+                  {
+                      "question":  "How do I reset my password?",
+                      "expected_answer":  "Use the Forgot Password option on the sign-in page and follow the platform instructions."
+                  },
+                  {
+                      "question":  "What should I do if a course page will not load?",
+                      "expected_answer":  "Check the internet connection, refresh the page, try again, and record the course name, approximate time, and error message if the issue persists."
+                  },
+                  {
+                      "question":  "Where do I contact technical support?",
+                      "expected_answer":  "Use the official Help or Support section in the LearnSphere account and include relevant course, device or browser, and issue details."
+                  },
+                  {
+                    "question": "What sensitive information should I avoid sharing when reporting technical problems?",
+                    "expected_answer": "Do not share passwords, OTPs, or unnecessary sensitive personal information when reporting technical problems."
+                    }
+              ]
+}

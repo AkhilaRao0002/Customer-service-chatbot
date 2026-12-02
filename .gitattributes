@@ -1,0 +1,2 @@
+*.pdf binary
+customer_service_chatbot_LLM/dataset/dataset.csv whitespace=-blank-at-eol

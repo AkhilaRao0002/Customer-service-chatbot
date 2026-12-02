@@ -1,0 +1,22 @@
+{
+    "baseline_version": 1,
+    "baseline_approved": true,
+    "tests": [
+        {
+            "question": "What are your customer support hours?",
+            "expected_answer": "Our customer support team is available Monday to Friday, from 9 AM to 6 PM."
+        },
+        {
+            "question": "How can I return a product?",
+            "expected_answer": "Contact customer support with your order ID to request a return."
+        },
+        {
+            "question": "How long does a refund take?",
+            "expected_answer": "Approved refunds are processed within 5 to 7 business days."
+        },
+        {
+            "question": "How can I contact customer support?",
+            "expected_answer": "You can contact our support team through the help section on our website."
+        }
+    ]
+}

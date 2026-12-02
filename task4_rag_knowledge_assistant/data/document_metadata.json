@@ -1,0 +1,57 @@
+
+{
+  "course_enrollment.md": {
+    "document_id": "LS-ENROLL-001",
+    "version": "1.0",
+    "product": "LearnSphere",
+    "region": "GLOBAL",
+    "access_level": "public",
+    "effective_date": "2026-01-01",
+    "expiry_date": null
+  },
+  "learner_progress_and_certificates.md": {
+    "document_id": "LS-PROGRESS-001",
+    "version": "1.0",
+    "product": "LearnSphere",
+    "region": "GLOBAL",
+    "access_level": "public",
+    "effective_date": "2026-01-01",
+    "expiry_date": null
+  },
+  "live_classes_and_attendance.md": {
+    "document_id": "LS-LIVE-001",
+    "version": "1.0",
+    "product": "LearnSphere",
+    "region": "GLOBAL",
+    "access_level": "public",
+    "effective_date": "2026-01-01",
+    "expiry_date": null
+  },
+  "payments_and_refunds.md": {
+    "document_id": "LS-PAYMENTS-001",
+    "version": "1.0",
+    "product": "LearnSphere",
+    "region": "GLOBAL",
+    "access_level": "public",
+    "effective_date": "2026-01-01",
+    "expiry_date": null
+  },
+  "study_group_guidelines.md": {
+    "document_id": "LS-STUDYGROUP-001",
+    "version": "1.0",
+    "product": "LearnSphere",
+    "region": "GLOBAL",
+    "access_level": "public",
+    "effective_date": "2026-01-01",
+    "expiry_date": null
+  },
+  "technical_support.md": {
+    "document_id": "LS-SUPPORT-001",
+    "version": "1.0",
+    "product": "LearnSphere",
+    "region": "GLOBAL",
+    "access_level": "public",
+    "effective_date": "2026-01-01",
+    "expiry_date": null
+  }
+}

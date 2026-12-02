@@ -1,0 +1,31 @@
+
+{
+  "baseline_version": 1,
+  "baseline_approved": true,
+  "tests": [
+    {
+      "question": "How can learners create a study group?",
+      "expected_answer": "Learners can select the study group option in their course dashboard and provide a group name, description, and discussion topics."
+    },
+    {
+      "question": "Are study groups mandatory?",
+      "expected_answer": "Participation in study groups is optional."
+    },
+    {
+      "question": "How should group members communicate?",
+      "expected_answer": "Learners should communicate respectfully, share relevant learning resources, and avoid posting unrelated or inappropriate content."
+    },
+    {
+      "question": "How should study group meetings be scheduled?",
+      "expected_answer": "Members can agree on a suitable meeting time and communicate the schedule clearly to everyone."
+    },
+    {
+      "question": "What should learners avoid sharing when reporting technical problems?",
+      "expected_answer": "Learners should avoid sharing passwords, one-time passwords (OTPs), or other sensitive personal information."
+    },
+    {
+      "question": "How should learners handle other people's private information?",
+      "expected_answer": "Learners should not share another person's private information without permission."
+    }
+  ]
+}

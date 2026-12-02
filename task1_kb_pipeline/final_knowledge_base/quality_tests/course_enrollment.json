@@ -1,0 +1,21 @@
+{
+    "baseline_approved":  true,
+    "tests":  [
+                  {
+                      "question":  "How do I enroll in a course?",
+                      "expected_answer":  "Sign in, browse available courses, review the course description and prerequisites, then select the enrollment option and follow the instructions."
+                  },
+                  {
+                      "question":  "Where can I find my enrolled courses?",
+                      "expected_answer":  "Sign in and open My Learning to select the enrolled course."
+                  },
+                  {
+                      "question":  "What should I do if my enrollment is not showing?",
+                      "expected_answer":  "Confirm the account used during enrollment, check My Learning and payment status if applicable, then contact support if the course remains unavailable."
+                  },
+                  {
+                      "question":  "Are prerequisites the same for every course?",
+                      "expected_answer":  "No. Review the relevant course page for required knowledge, skills, or prerequisite courses."
+                  }
+              ]
+}

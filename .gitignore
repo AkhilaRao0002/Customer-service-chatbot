@@ -1,0 +1,84 @@
+﻿# Python virtual environments (any directory)
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache and compiled files (all nested folders)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# ZIP archives (all nested folders)
+*.zip
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Local model and large generated artifacts
+*.gguf
+*.safetensors
+*.pt
+*.pth
+
+# Large IndicTrans2 model weights
+customer_service_chatbot_LLM/models/indictrans2/**/model.bin
+
+# Local conversation and session data
+NLP/NLP_bot/chat_history*.txt
+task6_multilingual_chatbot/data/session_store.db
+
+# Generated vector indexes
+customer_service_chatbot_LLM/faiss_index/
+
+# Runtime update state
+task1_kb_pipeline/data/pending_updates.json
+task1_kb_pipeline/data/pending_updates.backup.json
+task1_kb_pipeline/data/pending_updates_backup.json
+
+# Quarantined executables
+task1_kb_pipeline/data/quarantined/
+
+# Backup files and directories (never upload)
+*.backup*
+*.before_*
+*_before_*.py
+*-backup
+**/*backup*/
+
+task1_kb_pipeline/data/versions/before_rollback_*

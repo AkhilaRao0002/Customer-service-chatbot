@@ -1,0 +1,50 @@
+{
+  "baseline_version": 1,
+  "baseline_approved": true,
+  "tests": [
+    {
+      "question": "How can I access a course after enrolling?",
+      "expected_answer": "Sign in to your LearnSphere account, open My Learning, and select the course you enrolled in."
+    },
+    {
+      "question": "Can I learn at my own pace?",
+      "expected_answer": "Yes. Recorded lessons can be viewed at your own pace. Live sessions follow their scheduled timings."
+    },
+    {
+      "question": "How can I check my payment status?",
+      "expected_answer": "Sign in to your account and open My Learning or Billing to review your enrollment and payment details."
+    },
+    {
+      "question": "What should I do if my payment succeeds but the course is unavailable?",
+      "expected_answer": "Check your enrollment status first. If the course remains unavailable, contact student support with your registered email address and payment reference."
+    },
+    {
+      "question": "How can I request a refund?",
+      "expected_answer": "Review the platform's refund policy for eligibility and deadlines. Submit a refund request through the official support channel with your payment reference."
+    },
+    {
+      "question": "How do I get my course completion certificate?",
+      "expected_answer": "Complete the course's required lessons and assessments. If a certificate is offered, follow the completion instructions shown on the course page."
+    },
+    {
+      "question": "Why is my course progress not updating?",
+      "expected_answer": "Confirm that the lesson or assessment is marked complete. Refresh the page and sign in again if the progress still appears incorrect."
+    },
+    {
+      "question": "I forgot my password. What should I do?",
+      "expected_answer": "Use the Forgot Password option on the sign-in page and follow the password-reset instructions."
+    },
+    {
+      "question": "How can I change my registered email address?",
+      "expected_answer": "Contact student support and follow the account-verification process before requesting an email change."
+    },
+    {
+      "question": "A video lesson is not playing. How can I fix it?",
+      "expected_answer": "Check your internet connection, refresh the page, and try an updated browser. If the issue continues, contact student support with the course name and a description of the problem."
+    },
+    {
+      "question": "How can I contact student support?",
+      "expected_answer": "Use the Help or Support section available in your LearnSphere account and include relevant course or payment details."
+    }
+  ]
+}

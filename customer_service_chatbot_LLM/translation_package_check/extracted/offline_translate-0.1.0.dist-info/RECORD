@@ -1,0 +1,10 @@
+offline_translate/__init__.py,sha256=JUCBJLHohZBK5zC5uX5N9Vn8Nc07_SMKrHr9OXeT-p0,462
+offline_translate/catalog.py,sha256=acEQbX9EwmxkdTs3j_MzqsDJffNj7i0bqZ4gbPOqq6E,5401
+offline_translate/engine.py,sha256=_BQiYut2OlBLxr4hVXnKBlrHGf0IjN-L8o_DnVWXMbk,5220
+offline_translate/languages.py,sha256=R0JjzM1C5RI7-hW5cn6Td1v1b62N2kaU7e5MaS-XotE,2595
+offline_translate/py.typed,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0
+offline_translate/translator.py,sha256=czx1MymuFuQ0jLpUZD0HYRIDoeiZFq-falvKgpttCgk,9980
+offline_translate-0.1.0.dist-info/METADATA,sha256=QpCeIIkNvx5SZLkAdSVmpDEtARamnuxnwx97U9z33KI,5542
+offline_translate-0.1.0.dist-info/WHEEL,sha256=W3fkpkm7-wf9vBI5Z-7s0eWkeM-spu78I8Neb98DeEg,87
+offline_translate-0.1.0.dist-info/licenses/LICENSE,sha256=lx7YwLwJwmgIHoe3Bd-oiG47NRYrCqpdjYDo-YzgWw0,1066
+offline_translate-0.1.0.dist-info/RECORD,,

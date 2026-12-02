@@ -1,0 +1,6 @@
+C:\Users\Akhil\OneDrive\Desktop\internship\Elevence\GEN---AI-course-main\GEN---AI-course\customer_service_chatbot_LLM\project_files.txt
+C:\Users\Akhil\OneDrive\Desktop\internship\Elevence\GEN---AI-course-main\GEN---AI-course\customer_service_chatbot_LLM\README.md
+C:\Users\Akhil\OneDrive\Desktop\internship\Elevence\GEN---AI-course-main\GEN---AI-course\customer_service_chatbot_LLM\requirements.txt
+C:\Users\Akhil\OneDrive\Desktop\internship\Elevence\GEN---AI-course-main\GEN---AI-course\customer_service_chatbot_LLM\dataset\dataset.csv
+C:\Users\Akhil\OneDrive\Desktop\internship\Elevence\GEN---AI-course-main\GEN---AI-course\customer_service_chatbot_LLM\src\langchain_helper.py
+C:\Users\Akhil\OneDrive\Desktop\internship\Elevence\GEN---AI-course-main\GEN---AI-course\customer_service_chatbot_LLM\src\main.py

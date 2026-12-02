@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnSphere AI Assistant</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f3f6fb;
+      color: #182235;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .app {
+      width: 100%;
+      max-width: 850px;
+      height: min(820px, 92vh);
+      min-height: 520px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 15px 45px #1b315015;
+    }
+    header {
+      padding: 22px 26px;
+      background: #172554;
+      color: white;
+    }
+    header h1 { margin: 0 0 6px; font-size: 22px; }
+    header p { margin: 0; color: #cbd5e1; font-size: 13px; }
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .message {
+      max-width: 88%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+    .assistant {
+      align-self: flex-start;
+      background: #f0f4fa;
+      border: 1px solid #e4eaf3;
+    }
+    .user {
+      align-self: flex-end;
+      background: #dbeafe;
+      border: 1px solid #bfdbfe;
+    }
+    .sources {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #dbe3ef;
+      font-size: 12px;
+      color: #475569;
+    }
+    .source {
+      margin-top: 7px;
+      padding: 8px 10px;
+      background: #fff;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+    }
+    .source strong { color: #1d4ed8; }
+    .composer {
+      padding: 16px;
+      border-top: 1px solid #e8edf4;
+      display: flex;
+      gap: 10px;
+    }
+    #question {
+      flex: 1;
+      min-width: 0;
+      resize: none;
+      height: 48px;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      background: #1d4ed8;
+      color: white;
+      font-weight: 600;
+      padding: 0 20px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: wait; }
+    .hint { padding: 0 18px 12px; color: #64748b; font-size: 11px; }
+    @media (max-width: 600px) {
+      body { padding: 0; }
+      .app { height: 100vh; min-height: 0; border-radius: 0; }
+      header { padding: 18px; }
+      #messages { padding: 15px; }
+      .message { max-width: 95%; }
+      .composer { padding: 10px; }
+      button { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>LearnSphere AI Assistant</h1>
+      <p>Ask questions about courses, payments, policies, and support.</p>
+    </header>
+
+    <section id="messages" aria-live="polite">
+      <div class="message assistant">
+        Hi! I'm your LearnSphere knowledge assistant. Ask me a question and I'll answer using the available documentation and show the sources.
+      </div>
+    </section>
+
+    <form id="chatForm" class="composer">
+      <textarea id="question" placeholder="Ask a question..." required
+                maxlength="2000" aria-label="Your question"></textarea>
+      <button id="sendButton" type="submit">Send</button>
+    </form>
+    <div class="hint">Answers are based on available documentation. Verify important details with official support.</div>
+  </main>
+
+  <script>
+    const API_URL = "http://127.0.0.1:8000/chat/ask";
+    const form = document.getElementById("chatForm");
+    const questionInput = document.getElementById("question");
+    const messages = document.getElementById("messages");
+    const sendButton = document.getElementById("sendButton");
+
+    function addMessage(text, role, sources = []) {
+      const bubble = document.createElement("div");
+      bubble.className = `message ${role}`;
+      bubble.textContent = text;
+
+      if (role === "assistant" && sources.length) {
+        const sourceBox = document.createElement("div");
+        sourceBox.className = "sources";
+
+        const heading = document.createElement("strong");
+        heading.textContent = "Sources";
+        sourceBox.appendChild(heading);
+
+        sources.forEach(source => {
+          const item = document.createElement("div");
+          item.className = "source";
+
+          const title = document.createElement("strong");
+          title.textContent = source.document_id;
+          item.appendChild(title);
+
+          item.appendChild(document.createTextNode(
+            ` — ${source.filename}, version ${source.version}, effective ${source.effective_date}`
+          ));
+
+          sourceBox.appendChild(item);
+        });
+
+        bubble.appendChild(sourceBox);
+      }
+
+      messages.appendChild(bubble);
+      messages.scrollTop = messages.scrollHeight;
+      return bubble;
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const question = questionInput.value.trim();
+
+      if (!question) return;
+
+      addMessage(question, "user");
+      questionInput.value = "";
+      sendButton.disabled = true;
+      sendButton.textContent = "Thinking...";
+      const loading = addMessage(
+        "Searching authorized documentation...",
+        "assistant"
+      );
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ question })
+        });
+
+        const result = await response.json();
+        loading.remove();
+
+        if (!response.ok) {
+          addMessage(
+            `Request failed (${response.status}): ${
+              result.detail || "Unknown error"
+            }`,
+            "assistant"
+          );
+        } else {
+          addMessage(result.answer, "assistant", result.sources || []);
+        }
+      } catch (error) {
+        loading.remove();
+        addMessage(
+          "Couldn't connect to the API. Check that FastAPI is running at http://127.0.0.1:8000. If it is running, check the server terminal for errors.",
+          "assistant"
+        );
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send";
+        questionInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
