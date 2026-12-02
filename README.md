@@ -2,9 +2,7 @@
 
 An integrated, multilingual AI-powered customer service platform that automates knowledge retrieval, customer evidence analysis, support ticket management, sentiment detection, escalation, and customer communication.
 
-The application combines six task modules into one customer-facing chatbot using **Python, Streamlit, FastAPI, Ollama, Llama 3, RAG, and IndicTrans2**.
-
----
+The application combines six task modules into one customer-facing chatbot using Python, Streamlit, FastAPI, Ollama, Llama 3, Retrieval-Augmented Generation (RAG), and IndicTrans2.
 
 ## 1. Project Overview
 
@@ -48,7 +46,7 @@ The project consists of six task modules.
    - Knowledge questions use Task 4.
    - Evidence-related requests use Task 2.
    - Ticket-related requests use Task 3.
-   - Task 1 maintains the knowledge source used by Task 4.
+   - Task 1 maintains the knowledge source used by the knowledge retrieval workflow.
 6. Task 5 evaluates sentiment, conversation context, and escalation risk.
 7. The local LLM helps formulate the final customer-facing response.
 8. Task 6 translates the response into the customer's language when required.
@@ -77,68 +75,99 @@ The integrated application uses a locally running Ollama model named `llama3:lat
 
 ## 4. Project Directory Structure
 
-The main project directory contains the following task folders:
+The repository is organized into six task modules and supporting LLM/NLP projects.
 
 ```text
 GEN---AI-course/
 │
+├── .gitattributes
+├── .gitignore
+├── README.md
+│
+├── LLM/
+│   └── End-To-End-Gemini-Project-main/
+│
+├── NLP/
+│   └── NLP_bot/
+│
+├── customer_service_chatbot_LLM/
+│   ├── src/
+│   │   ├── main.py
+│   │   ├── indic_translator.py
+│   │   ├── knowledge_retriever.py
+│   │   └── ...
+│   ├── models/
+│   │   └── indictrans2/
+│   ├── dataset/
+│   ├── translation_package_check/
+│   ├── README.md
+│   ├── requirements.txt
+│   └── requirements-frozen.txt
+│
 ├── task1_kb_pipeline/
 │   ├── app/
+│   ├── data/
+│   ├── final_knowledge_base/
+│   │   ├── documents/
+│   │   └── quality_tests/
+│   ├── sample_knowledge_base/
 │   ├── tests/
-│   ├── venv/
-│   └── requirements.txt
+│   └── requirements-frozen.txt
 │
 ├── task2_customer_evidence_analyzer/
 │   ├── app/
+│   ├── data/
 │   ├── tests/
-│   ├── venv/
-│   └── requirements.txt
+│   ├── README.md
+│   ├── requirements.txt
+│   └── requirements-frozen.txt
 │
 ├── task3_support_ticket_automation/
 │   ├── app/
 │   ├── tests/
-│   ├── venv/
-│   └── requirements.txt
+│   ├── README.md
+│   ├── requirements.txt
+│   └── requirements-frozen.txt
 │
 ├── task4_rag_knowledge_assistant/
 │   ├── app/
+│   ├── data/
+│   ├── frontend/
 │   ├── tests/
-│   ├── final_knowledge_base/
-│   │   └── documents/
-│   ├── venv/
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── requirements-frozen.txt
 │
 ├── task5_sentiment_escalation/
+│   ├── app/
+│   └── tests/
 │
-├── task6_multilingual_chatbot/
-│   └── src/
-│
-└── customer_service_chatbot_LLM/
+└── task6_multilingual_chatbot/
     ├── src/
-    │   └── main.py
-    ├── venv/
+    ├── tests/
     └── requirements.txt
 ```
 
-*Note: This is a high-level representation of the project folders. Individual modules contain additional source files, configuration files, and test directories.*
+**Note:** This is a high-level representation. Individual modules contain additional source files and configuration files.
+
+Virtual environments, Python caches, local session databases, ZIP archives, and selected large model-weight files are excluded from the repository. Each developer must create their own virtual environments and install the required dependencies.
 
 ## 5. Prerequisites
 
 The project is designed to run locally on Windows.
 
-Required software:
+### Required software
 
 - Windows 10 or Windows 11
 - Python
 - pip
-- Git (if cloning the project)
+- Git (if cloning the repository)
 - Ollama
 - Llama 3 model
 - Tesseract OCR for OCR-based evidence processing
 
 The development environment used Python 3.12 for several task environments. The integrated chatbot environment was also tested with Python 3.14.
 
-Check the installed versions:
+Check installed versions:
 
 ```powershell
 python --version
@@ -176,47 +205,72 @@ If the port is already occupied, check whether Ollama is already running before 
 
 ## 6. Environment Setup
 
-Each task and the integrated chatbot has its own virtual environment.
+Each task and the integrated chatbot can use its own Python virtual environment.
 
-Open PowerShell in the project root.
+The repository does not include virtual environments. Create them locally.
 
-### Install dependencies for an individual task
+### Requirements file reference
 
-For example, Task 4:
+| Component | Requirements file |
+|---|---|
+| Integrated chatbot | `customer_service_chatbot_LLM/requirements.txt` |
+| Integrated chatbot frozen dependencies | `customer_service_chatbot_LLM/requirements-frozen.txt` |
+| Task 1 | `task1_kb_pipeline/requirements-frozen.txt` |
+| Task 2 | `task2_customer_evidence_analyzer/requirements.txt` |
+| Task 2 frozen dependencies | `task2_customer_evidence_analyzer/requirements-frozen.txt` |
+| Task 3 | `task3_support_ticket_automation/requirements.txt` |
+| Task 3 frozen dependencies | `task3_support_ticket_automation/requirements-frozen.txt` |
+| Task 4 | `task4_rag_knowledge_assistant/requirements.txt` |
+| Task 4 frozen dependencies | `task4_rag_knowledge_assistant/requirements-frozen.txt` |
+| Task 6 | `task6_multilingual_chatbot/requirements.txt` |
+| NLP chatbot | `NLP/NLP_bot/Data/requirements.txt` |
+| LLM example | `LLM/End-To-End-Gemini-Project-main/requirements.txt` |
+
+Task 5 does not have a separate requirements file. Its dependencies must be provided by the environment used for the integrated application.
+
+### Example: Set up Task 4
+
+From the repository root:
 
 ```powershell
 Set-Location ".\task4_rag_knowledge_assistant"
 
-.\venv\Scripts\Activate.ps1
+python -m venv venv
 
-python -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Repeat the process for the other task folders and the integrated chatbot folder.
+### Example: Set up the integrated chatbot
 
-For the integrated chatbot:
+From the repository root:
 
 ```powershell
 Set-Location ".\customer_service_chatbot_LLM"
 
-.\venv\Scripts\Activate.ps1
+python -m venv venv
 
-python -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-If PowerShell prevents virtual-environment activation, the project can still be executed using the virtual environment's Python executable directly:
+Repeat the appropriate setup process for the other tasks using their respective requirements files.
+
+For reproducible dependency installation, the frozen requirements files can be used where available. The requirements files are component-specific and should not be combined into one global dependency list.
+
+If PowerShell prevents virtual-environment activation, execute commands using the virtual environment's Python executable directly:
 
 ```powershell
 .\venv\Scripts\python.exe --version
 ```
 
-This is the execution method used in the project commands below.
-
 ## 7. Starting the Application
 
 The system uses separate terminals for the backend services, Ollama, and the Streamlit interface.
 
-Start the required services in separate PowerShell terminals.
+Make sure the corresponding dependencies are installed before starting each service.
 
 ### Terminal 1 — Ollama
 
@@ -300,11 +354,11 @@ Set-Location ".\customer_service_chatbot_LLM"
 
 Open the chatbot in a browser:
 
-```text
 http://localhost:8501
-```
 
 Keep the required backend services and Ollama running while using the integrated application.
+
+**Important:** The service commands assume the documented application entry points and local configuration are available. Verify the integrated chatbot's configured backend URLs and credentials if a service connection fails.
 
 ## 8. Service and Port Reference
 
@@ -319,12 +373,10 @@ Keep the required backend services and Ollama running while using the integrated
 
 FastAPI interactive documentation can generally be accessed through:
 
-```text
-http://127.0.0.1:8000/docs
-http://127.0.0.1:8001/docs
-http://127.0.0.1:8002/docs
-http://127.0.0.1:8003/docs
-```
+- http://127.0.0.1:8000/docs
+- http://127.0.0.1:8001/docs
+- http://127.0.0.1:8002/docs
+- http://127.0.0.1:8003/docs
 
 The exact available operations are defined by each service's API implementation.
 
@@ -364,12 +416,7 @@ Main workflow:
 1. Receive customer evidence.
 2. Extract text from documents and images.
 3. Apply OCR when necessary.
-4. Identify important information such as:
-   - Reference numbers
-   - Dates
-   - Amounts
-   - Course names
-   - Payment information
+4. Identify important information such as reference numbers, dates, amounts, course names, and payment information.
 5. Compare extracted evidence with the customer's statement.
 6. Identify matches, conflicts, and unverified information.
 7. Request clarification when evidence is missing or unclear.
@@ -426,19 +473,6 @@ Main workflow:
 7. Return an insufficient-evidence response when the available documentation does not support an answer.
 
 The assistant is designed to avoid inventing policy details and to distinguish documented information from missing information.
-
-Example knowledge documents:
-
-```text
-final_knowledge_base/
-└── documents/
-    ├── course_enrollment.md
-    ├── learner_progress_and_certificates.md
-    ├── live_classes_and_attendance.md
-    ├── payments_and_refunds.md
-    ├── study_group_guidelines.md
-    └── technical_support.md
-```
 
 Main API endpoint:
 
@@ -510,7 +544,7 @@ IndicTrans2 is used for translation.
 
 The project uses Pytest for automated testing.
 
-Run tests from the relevant task directory.
+Run tests from the repository root using the Python executable from the corresponding virtual environment.
 
 ### Task 1
 
@@ -546,27 +580,33 @@ Set-Location ".\task4_rag_knowledge_assistant"
 
 ### Task 5
 
-```powershell
-Set-Location ".\customer_service_chatbot_LLM"
+Task 5 tests are located in `task5_sentiment_escalation/tests/`.
 
-.\venv\Scripts\python.exe -m pytest -v
+Use the integrated chatbot environment if its dependencies are installed:
+
+```powershell
+Set-Location ".\task5_sentiment_escalation"
+
+..\customer_service_chatbot_LLM\venv\Scripts\python.exe -m pytest -v
 ```
 
 ### Task 6
 
 ```powershell
-Set-Location ".\customer_service_chatbot_LLM"
+Set-Location ".\task6_multilingual_chatbot"
+
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
 
 .\venv\Scripts\python.exe -m pytest -v
 ```
-
-*Tasks 5 and 6 are integrated modules. Their test suites should be run from the locations containing their actual test files. The commands above assume those tests are included in the integrated chatbot test discovery path; adjust the test path if they are stored separately.*
 
 ### Python compilation check
 
 From the integrated chatbot directory:
 
 ```powershell
+Set-Location ".\customer_service_chatbot_LLM"
+
 .\venv\Scripts\python.exe -m py_compile .\src\main.py
 ```
 
@@ -578,7 +618,7 @@ Compile the source directory:
 
 ### Historical consolidated test results
 
-The recorded consolidated test snapshot was:
+The recorded consolidated development test snapshot was:
 
 | Task | Test files | Passed | Failed | Skipped |
 |---|---:|---:|---:|---:|
@@ -590,7 +630,7 @@ The recorded consolidated test snapshot was:
 | Task 6 | 6 | 73 | 0 | 0 |
 | **Total** | **55** | **226** | **0** | **1** |
 
-The Task 4 suite was subsequently updated and a focused regression run recorded 21 passing tests.
+The Task 4 suite was subsequently updated, and a focused regression run recorded 21 passing tests.
 
 The single skipped test in the consolidated snapshot was a legacy Microsoft Word COM test.
 
@@ -602,9 +642,7 @@ These are recorded development results, not a claim that every live end-to-end s
 
 Customer:
 
-```text
-How can I enroll in a course?
-```
+> How can I enroll in a course?
 
 Expected workflow:
 
@@ -617,9 +655,7 @@ Expected workflow:
 
 Customer:
 
-```text
-I paid for my course, but my dashboard is not activated.
-```
+> I paid for my course, but my dashboard is not activated.
 
 The customer can submit an invoice or payment evidence.
 
@@ -634,9 +670,7 @@ Expected workflow:
 
 Customer:
 
-```text
-I am unable to access my course.
-```
+> I am unable to access my course.
 
 Expected workflow:
 
@@ -672,9 +706,7 @@ The intended workflow is to detect the language, process the request through the
 
 Customer:
 
-```text
-My payment was deducted twice, and nobody has resolved my issue.
-```
+> My payment was deducted twice, and nobody has resolved my issue.
 
 Expected workflow:
 
@@ -799,27 +831,58 @@ It provides knowledge-grounded question answering, evidence analysis, automated 
 
 The modular architecture allows each task to be maintained and tested independently while supporting a unified customer-facing experience.
 
-The recorded consolidated development test snapshot contains **226 passed tests, 0 failed tests, and 1 skipped test**.
-
----
+The recorded consolidated development test snapshot contains 226 passed tests, 0 failed tests, and 1 skipped test.
 
 ## 16. Quick Start Reference
 
-For convenience, the complete local startup sequence is summarized below.
+### Required services
 
-| Terminal | Component | Command |
-|---|---|---|
-| 1 | Ollama | `ollama serve` |
-| 2 | Task 4 | Start Uvicorn on port `8000` |
-| 3 | Task 2 | Start Uvicorn on port `8001` |
-| 4 | Task 3 | Start Uvicorn on port `8002` |
-| 5 | Task 1 | Set `KB_API_KEY`, then start Uvicorn on port `8003` |
-| 6 | Streamlit | Run `src\main.py` on port `8501` |
+| Terminal | Component | Port |
+|---|---|---:|
+| 1 | Ollama | 11434 |
+| 2 | Task 4 — RAG Knowledge Assistant | 8000 |
+| 3 | Task 2 — Customer Evidence Analyzer | 8001 |
+| 4 | Task 3 — Support Ticket Automation | 8002 |
+| 5 | Task 1 — Knowledge Base Pipeline | 8003 |
+| 6 | Integrated Streamlit Chatbot | 8501 |
 
-Open:
+### Startup commands
 
-```text
-http://localhost:8501
+Start Ollama:
+
+```powershell
+ollama serve
 ```
 
-**The Streamlit chatbot is the main customer-facing entry point for the integrated system.**
+Start the backend services from their respective task directories:
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
+```
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8002
+```
+
+```powershell
+$env:KB_API_KEY = "test-api-key"
+.\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8003
+```
+
+Start the integrated chatbot:
+
+```powershell
+.\venv\Scripts\python.exe -m streamlit run .\src\main.py --server.port 8501
+```
+
+Open the application:
+
+http://localhost:8501
+
+---
+
+**Repository:** https://github.com/AkhilaRao0002/Customer-service-chatbot
